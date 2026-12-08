@@ -10,7 +10,7 @@ export default function ExperimentOverview() {
 
   return (
     <div className="space-y-10">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Experiments", to: "/experiments" }, { label: `Experiment ${e.number}` }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "DS", to: "/ds" }, { label: "Experiments", to: "/experiments" }, { label: `Experiment ${e.number}` }]} />
       <div>
         <p className="text-xs tracking-widest text-blue-400">EXPERIMENT {e.number}</p>
         <h1 className="text-3xl font-bold mt-1">{e.title}</h1>

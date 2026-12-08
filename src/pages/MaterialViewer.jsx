@@ -9,7 +9,7 @@ export default function MaterialViewer() {
   if (!m) return <p className="py-20 text-center text-slate-400">Material not found.</p>;
   return (
     <div>
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Modules", to: "/modules" }, { label: m.title }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "DS", to: "/ds" }, { label: "Modules", to: "/modules" }, { label: m.title }]} />
       <h1 className="text-2xl font-bold mb-6">{m.title}</h1>
       <PdfViewer material={m} />
     </div>

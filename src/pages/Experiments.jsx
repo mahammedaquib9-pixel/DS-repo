@@ -24,7 +24,7 @@ export default function Experiments() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Experiments" }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "DS", to: "/ds" }, { label: "Experiments" }]} />
       <h1 className="text-3xl font-bold">Experiments</h1>
 
       <div className="glass p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">

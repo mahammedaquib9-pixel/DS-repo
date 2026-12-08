@@ -1,6 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
+import DsHub from "./pages/DsHub";
+import CloudComputing from "./pages/CloudComputing";
+import Placeholder from "./pages/Placeholder";
 import Modules from "./pages/Modules";
 import ModuleDetails from "./pages/ModuleDetails";
 import Experiments from "./pages/Experiments";
@@ -18,6 +21,12 @@ export default function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/ds" element={<DsHub />} />
+          <Route path="/cc" element={<CloudComputing />} />
+          <Route path="/hackathon" element={<Placeholder title="Hackathon" description="Event work and submissions." />} />
+          <Route path="/projects" element={<Placeholder title="Projects" description="Project work and write-ups." />} />
+          <Route path="/skills" element={<Placeholder title="Skills" description="Skills and tooling notes." />} />
+          <Route path="/career" element={<Placeholder title="Career" description="Career preparation notes." />} />
           <Route path="/modules" element={<Modules />} />
           <Route path="/modules/:moduleId" element={<ModuleDetails />} />
           <Route path="/experiments" element={<Experiments />} />

@@ -7,7 +7,7 @@ const categories = [...new Set(tools.map((t) => t.category))];
 export default function Tools() {
   return (
     <div className="space-y-8">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Tools" }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "DS", to: "/ds" }, { label: "Tools" }]} />
       <h1 className="text-3xl font-bold">Data Science Tools</h1>
       {categories.map((cat) => (
         <section key={cat}>

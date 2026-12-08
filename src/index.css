@@ -25,6 +25,15 @@ body {
   @apply bg-white/80 border-slate-200;
 }
 
+/* Opaque variant used by the command palette so results stay readable
+   when the palette overlays page content. */
+.palette-panel {
+  @apply bg-slate-950 backdrop-blur-2xl border border-white/10 rounded-2xl;
+}
+:root:not(.dark) .palette-panel {
+  @apply bg-white border-slate-200;
+}
+
 .gradient-text {
   @apply bg-gradient-to-r from-blue-400 via-purple-400 to-teal-300 bg-clip-text text-transparent;
 }

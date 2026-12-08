@@ -3,6 +3,24 @@ import { modules } from "./modules";
 import { tools } from "./tools";
 import { materials } from "./materials";
 
+// Static destinations shown in the command palette before a query is typed.
+export function getPaletteItems() {
+  return [
+    { group: "Pages", type: "PAGE", label: "Home", sub: "Student record", path: "/", keywords: "home landing start" },
+    { group: "Pages", type: "PAGE", label: "CC", sub: "Cloud Computing", path: "/cc", keywords: "cc cloud computing" },
+    { group: "Pages", type: "PAGE", label: "Hackathon", sub: "Student record", path: "/hackathon", keywords: "hackathon event" },
+    { group: "Pages", type: "PAGE", label: "Projects", sub: "Student record", path: "/projects", keywords: "projects work" },
+    { group: "Pages", type: "PAGE", label: "Skills", sub: "Student record", path: "/skills", keywords: "skills tooling" },
+    { group: "Pages", type: "PAGE", label: "Career", sub: "Student record", path: "/career", keywords: "career preparation" },
+    { group: "Subjects", type: "SUBJECT", label: "CC — Cloud Computing", sub: "Subjects", path: "/cc", keywords: "cc cloud computing subject" },
+    { group: "Subjects", type: "SUBJECT", label: "DS — Data Science Lab", sub: "Subjects", path: "/ds", keywords: "ds data science lab subject" },
+    { group: "DS Lab", type: "DS LAB", label: "DS Overview", sub: "Data Science Lab", path: "/ds", keywords: "ds overview hub" },
+    { group: "DS Lab", type: "DS LAB", label: "Experiments", sub: "Data Science Lab", path: "/experiments", keywords: "experiments ds" },
+    { group: "DS Lab", type: "DS LAB", label: "Modules", sub: "Data Science Lab", path: "/modules", keywords: "modules ds" },
+    { group: "DS Lab", type: "DS LAB", label: "Tools", sub: "Data Science Lab", path: "/tools", keywords: "tools toolkit ds" },
+  ];
+}
+
 export function getAllSearchItems() {
   const items = [];
   experiments.forEach((e) => {
@@ -20,5 +38,5 @@ export function getAllSearchItems() {
 export function searchAll(query) {
   const q = query.trim().toLowerCase();
   if (!q) return [];
-  return getAllSearchItems().filter((item) => `${item.label} ${item.sub} ${item.keywords}`.toLowerCase().includes(q));
+  return [...getPaletteItems(), ...getAllSearchItems()].filter((item) => `${item.label} ${item.sub} ${item.keywords || ""}`.toLowerCase().includes(q));
 }
