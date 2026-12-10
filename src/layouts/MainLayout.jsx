@@ -6,6 +6,19 @@ import Sidebar from "../components/Sidebar";
 import ThreeBackground from "../components/ThreeBackground";
 import { site } from "../data/site";
 
+const RECENT_KEY = "sr_recent";
+
+const plainPages = [
+  ["/subjects", "Subjects"],
+  ["/subjects/data-science", "Data Science"],
+  ["/subjects/cloud-computing", "Cloud Computing"],
+  ["/cc", "Cloud Computing"],
+  ["/hackathon", "Hackathon"],
+  ["/projects", "Projects"],
+  ["/skill-learn", "Skill Learn"],
+  ["/careers", "Careers"],
+];
+
 const dsPages = [
   ["/ds", "DS — Data Science Lab"],
   ["/experiments", "DS — Experiments"],
@@ -14,22 +27,13 @@ const dsPages = [
   ["/materials", "DS — Study Material"],
 ];
 
-const plainPages = [
-  ["/subjects", "Subjects"],
-  ["/cc", "CC"],
-  ["/hackathon", "Hackathon"],
-  ["/projects", "Projects"],
-  ["/skills", "Skills"],
-  ["/career", "Career"],
-];
-
 function getMeta(pathname) {
   const path = pathname.replace(/\/+$/, "") || "/";
 
   if (path === "/") {
     return {
       title: `Home — Student Record · ${site.student}`,
-      description: `Student record of ${site.student}. Coursework, experiments and notes, organised by subject.`,
+      description: `Digital library of ${site.student}. Subjects, hackathons, projects, skills and careers in one place.`,
     };
   }
 
@@ -55,7 +59,7 @@ function getMeta(pathname) {
   if (plain) {
     return {
       title: `${plain[1]} — Student Record · ${site.student}`,
-      description: `${plain[1]} — coursework and experiments of ${site.student}.`,
+      description: `${plain[1]} — academic library of ${site.student}.`,
     };
   }
 
@@ -78,6 +82,19 @@ export default function MainLayout() {
       document.head.appendChild(tag);
     }
     tag.setAttribute("content", description);
+
+    // Remember recently viewed pages for the dashboard.
+    try {
+      const label = title.split(" · ")[0];
+      const existing = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+      const next = [
+        { path: pathname, label, at: Date.now() },
+        ...existing.filter((item) => item.path !== pathname),
+      ].slice(0, 10);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+    } catch {
+      /* ignore storage errors */
+    }
   }, [pathname]);
 
   return (

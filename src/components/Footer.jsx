@@ -2,20 +2,17 @@ import { Link, useLocation } from "react-router-dom";
 import { materials } from "../data/materials";
 import { site } from "../data/site";
 
-const DS_PREFIXES = ["/ds", "/modules", "/experiments", "/tools", "/materials"];
+const DS_PREFIXES = ["/subjects/data-science", "/ds", "/modules", "/experiments", "/tools", "/materials"];
 
 const pageLinks = [
   ["Home", "/"],
   ["Subjects", "/subjects"],
-  ["CC", "/cc"],
-  ["DS — Overview", "/ds"],
-  ["DS — Experiments", "/experiments"],
-  ["DS — Modules", "/modules"],
-  ["DS — Tools", "/tools"],
+  ["Data Science", "/subjects/data-science"],
+  ["Cloud Computing", "/subjects/cloud-computing"],
   ["Hackathon", "/hackathon"],
   ["Projects", "/projects"],
-  ["Skills", "/skills"],
-  ["Career", "/career"],
+  ["Skill Learn", "/skill-learn"],
+  ["Careers", "/careers"],
 ];
 
 export default function Footer() {
@@ -36,7 +33,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="text-[10px] tracking-widest text-slate-500 mb-3">PAGES</p>
+          <p className="text-[10px] tracking-widest text-slate-500 mb-3">SECTIONS</p>
           <div className="grid grid-cols-2 gap-x-4 gap-y-2">
             {pageLinks.map(([label, to]) => (
               <Link key={to} to={to} className="hover:text-white transition">{label}</Link>

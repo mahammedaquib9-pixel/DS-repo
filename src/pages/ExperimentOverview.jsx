@@ -11,7 +11,7 @@ export default function ExperimentOverview() {
 
   return (
     <div className="space-y-10">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS", to: "/ds" }, { label: "Experiments", to: "/experiments" }, { label: `Experiment ${e.number}` }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "Data Science", to: "/subjects/data-science" }, { label: "Experiments", to: "/experiments" }, { label: `Experiment ${e.number}` }]} />
       <SubjectSwitcher active="ds" />
       <div>
         <p className="text-xs tracking-widest text-blue-400">EXPERIMENT {e.number}</p>

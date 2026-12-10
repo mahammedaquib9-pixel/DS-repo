@@ -1,10 +1,14 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
 import Subjects from "./pages/Subjects";
+import DataScience from "./pages/DataScience";
 import DsHub from "./pages/DsHub";
 import CloudComputing from "./pages/CloudComputing";
-import Placeholder from "./pages/Placeholder";
+import Hackathon from "./pages/Hackathon";
+import Projects from "./pages/Projects";
+import SkillLearn from "./pages/SkillLearn";
+import Careers from "./pages/Careers";
 import Modules from "./pages/Modules";
 import ModuleDetails from "./pages/ModuleDetails";
 import Experiments from "./pages/Experiments";
@@ -23,12 +27,22 @@ export default function App() {
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/subjects" element={<Subjects />} />
+          <Route path="/subjects/data-science" element={<DataScience />} />
+          <Route path="/subjects/cloud-computing" element={<CloudComputing />} />
+
+          {/* Preserved subject entry points */}
           <Route path="/ds" element={<DsHub />} />
           <Route path="/cc" element={<CloudComputing />} />
-          <Route path="/hackathon" element={<Placeholder title="Hackathon" description="Event work and submissions." />} />
-          <Route path="/projects" element={<Placeholder title="Projects" description="Project work and write-ups." />} />
-          <Route path="/skills" element={<Placeholder title="Skills" description="Skills and tooling notes." />} />
-          <Route path="/career" element={<Placeholder title="Career" description="Career preparation notes." />} />
+
+          <Route path="/hackathon" element={<Hackathon />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/skill-learn" element={<SkillLearn />} />
+          <Route path="/careers" element={<Careers />} />
+
+          {/* Old routes kept working */}
+          <Route path="/skills" element={<Navigate to="/skill-learn" replace />} />
+          <Route path="/career" element={<Navigate to="/careers" replace />} />
+
           <Route path="/modules" element={<Modules />} />
           <Route path="/modules/:moduleId" element={<ModuleDetails />} />
           <Route path="/experiments" element={<Experiments />} />

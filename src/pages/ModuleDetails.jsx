@@ -16,7 +16,7 @@ export default function ModuleDetails() {
 
   return (
     <div className="space-y-8">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS", to: "/ds" }, { label: "Modules", to: "/modules" }, { label: `Module ${mod.number}` }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "Data Science", to: "/subjects/data-science" }, { label: "Modules", to: "/modules" }, { label: `Module ${mod.number}` }]} />
       <SubjectSwitcher active="ds" />
       <div>
         <p className="text-xs tracking-widest text-purple-400">MODULE {mod.number}</p>

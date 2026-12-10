@@ -2,28 +2,46 @@ import { experiments } from "./experiments";
 import { modules } from "./modules";
 import { tools } from "./tools";
 import { materials } from "./materials";
+import { dsTopics, ccTopics } from "./library";
 
 // Static destinations shown in the command palette before a query is typed.
 export function getPaletteItems() {
   return [
-    { group: "Pages", type: "PAGE", label: "Home", sub: "Student record", path: "/", keywords: "home landing start" },
-    { group: "Pages", type: "PAGE", label: "CC", sub: "Cloud Computing", path: "/cc", keywords: "cc cloud computing" },
-    { group: "Pages", type: "PAGE", label: "Hackathon", sub: "Student record", path: "/hackathon", keywords: "hackathon event" },
-    { group: "Pages", type: "PAGE", label: "Projects", sub: "Student record", path: "/projects", keywords: "projects work" },
-    { group: "Pages", type: "PAGE", label: "Skills", sub: "Student record", path: "/skills", keywords: "skills tooling" },
-    { group: "Pages", type: "PAGE", label: "Career", sub: "Student record", path: "/career", keywords: "career preparation" },
-    { group: "Subjects", type: "SUBJECT", label: "All subjects", sub: "Subject directory", path: "/subjects", keywords: "subjects directory all" },
-    { group: "Subjects", type: "SUBJECT", label: "CC — Cloud Computing", sub: "Subjects", path: "/cc", keywords: "cc cloud computing subject" },
-    { group: "Subjects", type: "SUBJECT", label: "DS — Data Science Lab", sub: "Subjects", path: "/ds", keywords: "ds data science lab subject" },
-    { group: "DS Lab", type: "DS LAB", label: "DS Overview", sub: "Data Science Lab", path: "/ds", keywords: "ds overview hub" },
-    { group: "DS Lab", type: "DS LAB", label: "Experiments", sub: "Data Science Lab", path: "/experiments", keywords: "experiments ds" },
-    { group: "DS Lab", type: "DS LAB", label: "Modules", sub: "Data Science Lab", path: "/modules", keywords: "modules ds" },
-    { group: "DS Lab", type: "DS LAB", label: "Tools", sub: "Data Science Lab", path: "/tools", keywords: "tools toolkit ds" },
+    { group: "Sections", type: "PAGE", label: "Home", sub: "Dashboard", path: "/", keywords: "home landing dashboard start" },
+    { group: "Sections", type: "PAGE", label: "Subjects", sub: "Data Science · Cloud Computing", path: "/subjects", keywords: "subjects directory" },
+    { group: "Sections", type: "PAGE", label: "Hackathon", sub: "Events and results", path: "/hackathon", keywords: "hackathon event team deadline" },
+    { group: "Sections", type: "PAGE", label: "Projects", sub: "Academic and personal work", path: "/projects", keywords: "projects work repo demo" },
+    { group: "Sections", type: "PAGE", label: "Skill Learn", sub: "Tracks and roadmaps", path: "/skill-learn", keywords: "skills learn roadmap progress" },
+    { group: "Sections", type: "PAGE", label: "Careers", sub: "Internships and jobs", path: "/careers", keywords: "career internship job placement resume" },
+    { group: "Subjects", type: "SUBJECT", label: "Data Science", sub: "Topics, experiments, modules", path: "/subjects/data-science", keywords: "ds data science subject topics" },
+    { group: "Subjects", type: "SUBJECT", label: "Cloud Computing", sub: "Topics and course handout", path: "/subjects/cloud-computing", keywords: "cc cloud computing subject topics aws" },
+    { group: "Data Science", type: "PAGE", label: "DS Overview", sub: "Lab overview and ID card", path: "/ds", keywords: "ds overview lab" },
+    { group: "Data Science", type: "PAGE", label: "Experiments", sub: "Data Science Lab", path: "/experiments", keywords: "experiments ds" },
+    { group: "Data Science", type: "PAGE", label: "Modules", sub: "Data Science Lab", path: "/modules", keywords: "modules ds" },
+    { group: "Data Science", type: "PAGE", label: "Tools", sub: "Data Science Lab", path: "/tools", keywords: "tools toolkit ds" },
   ];
 }
 
 export function getAllSearchItems() {
   const items = [];
+  dsTopics.forEach((t) =>
+    items.push({
+      type: "DS TOPIC",
+      label: t.title,
+      sub: `Data Science · ${t.group}`,
+      path: `/subjects/data-science#${t.id}`,
+      keywords: `${t.title} ${t.group} ${t.description || ""}`,
+    }),
+  );
+  ccTopics.forEach((t) =>
+    items.push({
+      type: "CC TOPIC",
+      label: t.title,
+      sub: `Cloud Computing · ${t.group}`,
+      path: `/subjects/cloud-computing#${t.id}`,
+      keywords: `${t.title} ${t.group} ${t.description || ""}`,
+    }),
+  );
   experiments.forEach((e) => {
     items.push({ type: "EXPERIMENT", label: e.title, sub: `Experiment ${e.number}`, path: `/experiments/${e.id}/overview`, keywords: `${e.title} ${e.module} ${e.tools.join(" ")}` });
     e.subExperiments.forEach((s) => {

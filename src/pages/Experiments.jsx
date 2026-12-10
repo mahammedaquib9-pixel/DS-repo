@@ -25,7 +25,7 @@ export default function Experiments() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS", to: "/ds" }, { label: "Experiments" }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "Data Science", to: "/subjects/data-science" }, { label: "Experiments" }]} />
       <SubjectSwitcher active="ds" />
       <h1 className="text-3xl font-bold">Experiments</h1>
 

@@ -11,9 +11,10 @@ export default function SubjectSwitcher({ active }) {
   return (
     <nav aria-label="Subjects" className="flex flex-wrap items-center gap-2 mb-6">
       <span className="text-[10px] tracking-widest text-slate-500 mr-1">SUBJECTS</span>
-      <Link to="/cc" className={cls("cc")}>CC — Cloud Computing</Link>
-      <Link to="/ds" className={cls("ds")}>DS — Data Science Lab</Link>
+      <Link to="/subjects/data-science" className={cls("ds")}>Data Science</Link>
+      <Link to="/subjects/cloud-computing" className={cls("cc")}>Cloud Computing</Link>
       <Link to="/subjects" className="text-xs text-slate-500 hover:text-white transition">All subjects →</Link>
+      <Link to="/" className="text-xs text-slate-500 hover:text-white transition">Home</Link>
     </nav>
   );
 }

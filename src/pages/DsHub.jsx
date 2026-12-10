@@ -13,7 +13,7 @@ export default function DsHub() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS" }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "Data Science", to: "/subjects/data-science" }, { label: "Overview" }]} />
       <SubjectSwitcher active="ds" />
 
       <div className="grid xl:grid-cols-[1fr_340px] gap-8 items-start">

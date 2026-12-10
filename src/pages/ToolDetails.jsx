@@ -13,7 +13,7 @@ export default function ToolDetails() {
 
   return (
     <div className="space-y-8">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS", to: "/ds" }, { label: "Tools", to: "/tools" }, { label: t.name }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "Data Science", to: "/subjects/data-science" }, { label: "Tools", to: "/tools" }, { label: t.name }]} />
       <SubjectSwitcher active="ds" />
       <div>
         <span className="text-4xl">{t.icon}</span>

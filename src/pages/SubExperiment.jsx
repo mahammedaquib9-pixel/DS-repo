@@ -13,7 +13,7 @@ export default function SubExperiment() {
 
   return (
     <div className="space-y-10">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS", to: "/ds" }, { label: "Experiments", to: "/experiments" }, { label: `Experiment ${e.number}`, to: `/experiments/${e.id}/overview` }, { label: s.title }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "Data Science", to: "/subjects/data-science" }, { label: "Experiments", to: "/experiments" }, { label: `Experiment ${e.number}`, to: `/experiments/${e.id}/overview` }, { label: s.title }]} />
       <SubjectSwitcher active="ds" />
       <h1 className="text-3xl font-bold">{s.id} — {s.title}</h1>
 

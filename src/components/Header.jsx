@@ -52,7 +52,7 @@ export default function Header() {
         </Link>
 
         <div className="flex-1 hidden lg:block max-w-md ml-auto min-w-0">
-          <SearchBar placeholder="Search pages, experiments, modules..." />
+          <SearchBar placeholder="Search the library..." />
         </div>
 
         <button onClick={toggleTheme} aria-label="Toggle theme" className="p-2 rounded-lg hover:bg-white/10 transition">
@@ -68,24 +68,19 @@ export default function Header() {
         <nav className={`lg:hidden px-4 pb-4 ${paletteOpen ? "overflow-visible" : "max-h-[calc(100vh-4.5rem)] overflow-y-auto"}`}>
           <div className="flex flex-col gap-3 text-sm tracking-widest text-slate-300">
             <Link to="/" onClick={closeMenu} className="hover:text-white">HOME</Link>
-            <Link to="/cc" onClick={closeMenu} className="hover:text-white">CC</Link>
 
             <div>
-              <p className="text-[10px] tracking-widest text-slate-500">SUBJECTS</p>
-              <div className="mt-2 border-l border-white/10 pl-3 space-y-2">
-                <Link to="/subjects" onClick={closeMenu} className="block hover:text-white">All subjects</Link>
-                <Link to="/cc" onClick={closeMenu} className="block hover:text-white">CC — Cloud Computing</Link>
-                <Link to="/ds" onClick={closeMenu} className="block hover:text-white">DS — Overview</Link>
-                <Link to="/experiments" onClick={closeMenu} className="block text-[13px] normal-case tracking-normal text-slate-400 hover:text-white">DS — Experiments</Link>
-                <Link to="/modules" onClick={closeMenu} className="block text-[13px] normal-case tracking-normal text-slate-400 hover:text-white">DS — Modules</Link>
-                <Link to="/tools" onClick={closeMenu} className="block text-[13px] normal-case tracking-normal text-slate-400 hover:text-white">DS — Tools</Link>
+              <Link to="/subjects" onClick={closeMenu} className="block hover:text-white">SUBJECTS</Link>
+              <div className="mt-2 ml-3 border-l border-white/10 pl-3 space-y-2">
+                <Link to="/subjects/data-science" onClick={closeMenu} className="block normal-case tracking-normal text-slate-300 hover:text-white">Data Science</Link>
+                <Link to="/subjects/cloud-computing" onClick={closeMenu} className="block normal-case tracking-normal text-slate-300 hover:text-white">Cloud Computing</Link>
               </div>
             </div>
 
             <Link to="/hackathon" onClick={closeMenu} className="hover:text-white">HACKATHON</Link>
             <Link to="/projects" onClick={closeMenu} className="hover:text-white">PROJECTS</Link>
-            <Link to="/skills" onClick={closeMenu} className="hover:text-white">SKILLS</Link>
-            <Link to="/career" onClick={closeMenu} className="hover:text-white">CAREER</Link>
+            <Link to="/skill-learn" onClick={closeMenu} className="hover:text-white">SKILL LEARN</Link>
+            <Link to="/careers" onClick={closeMenu} className="hover:text-white">CAREERS</Link>
             <SearchBar autoFocus={focusSearch} onOpenChange={setPaletteOpen} />
           </div>
         </nav>
