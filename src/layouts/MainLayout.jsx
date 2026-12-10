@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import Sidebar from "../components/Sidebar";
 import ThreeBackground from "../components/ThreeBackground";
 import { site } from "../data/site";
 
@@ -83,9 +84,12 @@ export default function MainLayout() {
     <div className="min-h-screen flex flex-col">
       <ThreeBackground />
       <Header />
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
-        <Outlet />
-      </main>
+      <div className="flex-1 max-w-7xl w-full mx-auto px-4 flex items-start gap-6">
+        <Sidebar />
+        <main className="flex-1 min-w-0 py-8">
+          <Outlet />
+        </main>
+      </div>
       <Footer />
     </div>
   );

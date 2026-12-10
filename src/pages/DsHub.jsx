@@ -16,9 +16,9 @@ export default function DsHub() {
       <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS" }]} />
       <SubjectSwitcher active="ds" />
 
-      <div className="grid lg:grid-cols-[1fr_340px] gap-8 items-start">
+      <div className="grid xl:grid-cols-[1fr_340px] gap-8 items-start">
         {/* LEFT: main content */}
-        <div className="space-y-10 min-w-0 order-2 lg:order-1">
+        <div className="space-y-10 min-w-0 order-2 xl:order-1">
           <section className="text-center py-6">
             <motion.h1 initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="text-3xl md:text-5xl font-extrabold">
               <span className="gradient-text">MOHAN BABU UNIVERSITY</span>
@@ -67,7 +67,7 @@ export default function DsHub() {
         </div>
 
         {/* RIGHT: student ID card */}
-        <aside className="order-1 lg:order-2 lg:sticky lg:top-24">
+        <aside className="order-1 xl:order-2 xl:sticky xl:top-24">
           <StudentCard />
         </aside>
       </div>
