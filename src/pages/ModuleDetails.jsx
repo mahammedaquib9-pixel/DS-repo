@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import Breadcrumbs from "../components/Breadcrumbs";
+import SubjectSwitcher from "../components/SubjectSwitcher";
 import { modules } from "../data/modules";
 import { materials } from "../data/materials";
 import { getExperiments } from "../utils/experimentStore";
@@ -15,7 +16,8 @@ export default function ModuleDetails() {
 
   return (
     <div className="space-y-8">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "DS", to: "/ds" }, { label: "Modules", to: "/modules" }, { label: `Module ${mod.number}` }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS", to: "/ds" }, { label: "Modules", to: "/modules" }, { label: `Module ${mod.number}` }]} />
+      <SubjectSwitcher active="ds" />
       <div>
         <p className="text-xs tracking-widest text-purple-400">MODULE {mod.number}</p>
         <h1 className="text-3xl font-bold mt-1">{mod.title}</h1>

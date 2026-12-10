@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import Breadcrumbs from "../components/Breadcrumbs";
+import SubjectSwitcher from "../components/SubjectSwitcher";
 import SearchBar from "../components/SearchBar";
 import StudentCard from "../components/StudentCard";
 import ExperimentCard from "../components/ExperimentCard";
@@ -12,7 +13,8 @@ export default function DsHub() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "DS" }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS" }]} />
+      <SubjectSwitcher active="ds" />
 
       <div className="grid lg:grid-cols-[1fr_340px] gap-8 items-start">
         {/* LEFT: main content */}

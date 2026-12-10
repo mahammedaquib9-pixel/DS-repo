@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import Breadcrumbs from "../components/Breadcrumbs";
+import SubjectSwitcher from "../components/SubjectSwitcher";
 import CodeBlock from "../components/CodeBlock";
 import Sandbox from "../components/Sandbox";
 import { getExperiment } from "../utils/experimentStore";
@@ -12,7 +13,8 @@ export default function SubExperiment() {
 
   return (
     <div className="space-y-10">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "DS", to: "/ds" }, { label: "Experiments", to: "/experiments" }, { label: `Experiment ${e.number}`, to: `/experiments/${e.id}/overview` }, { label: s.title }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS", to: "/ds" }, { label: "Experiments", to: "/experiments" }, { label: `Experiment ${e.number}`, to: `/experiments/${e.id}/overview` }, { label: s.title }]} />
+      <SubjectSwitcher active="ds" />
       <h1 className="text-3xl font-bold">{s.id} — {s.title}</h1>
 
       <section>

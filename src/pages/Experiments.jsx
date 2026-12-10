@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import Breadcrumbs from "../components/Breadcrumbs";
+import SubjectSwitcher from "../components/SubjectSwitcher";
 import ExperimentCard from "../components/ExperimentCard";
 import EditExperimentModal from "../components/EditExperimentModal";
 import { getExperiments } from "../utils/experimentStore";
@@ -24,7 +25,8 @@ export default function Experiments() {
 
   return (
     <div className="space-y-6">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "DS", to: "/ds" }, { label: "Experiments" }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS", to: "/ds" }, { label: "Experiments" }]} />
+      <SubjectSwitcher active="ds" />
       <h1 className="text-3xl font-bold">Experiments</h1>
 
       <div className="glass p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">

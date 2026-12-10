@@ -12,6 +12,7 @@ export function getPaletteItems() {
     { group: "Pages", type: "PAGE", label: "Projects", sub: "Student record", path: "/projects", keywords: "projects work" },
     { group: "Pages", type: "PAGE", label: "Skills", sub: "Student record", path: "/skills", keywords: "skills tooling" },
     { group: "Pages", type: "PAGE", label: "Career", sub: "Student record", path: "/career", keywords: "career preparation" },
+    { group: "Subjects", type: "SUBJECT", label: "All subjects", sub: "Subject directory", path: "/subjects", keywords: "subjects directory all" },
     { group: "Subjects", type: "SUBJECT", label: "CC — Cloud Computing", sub: "Subjects", path: "/cc", keywords: "cc cloud computing subject" },
     { group: "Subjects", type: "SUBJECT", label: "DS — Data Science Lab", sub: "Subjects", path: "/ds", keywords: "ds data science lab subject" },
     { group: "DS Lab", type: "DS LAB", label: "DS Overview", sub: "Data Science Lab", path: "/ds", keywords: "ds overview hub" },

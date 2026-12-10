@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
+import Subjects from "./pages/Subjects";
 import DsHub from "./pages/DsHub";
 import CloudComputing from "./pages/CloudComputing";
 import Placeholder from "./pages/Placeholder";
@@ -21,6 +22,7 @@ export default function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/subjects" element={<Subjects />} />
           <Route path="/ds" element={<DsHub />} />
           <Route path="/cc" element={<CloudComputing />} />
           <Route path="/hackathon" element={<Placeholder title="Hackathon" description="Event work and submissions." />} />

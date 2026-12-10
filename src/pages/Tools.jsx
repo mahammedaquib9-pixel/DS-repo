@@ -1,5 +1,6 @@
 import ToolCard from "../components/ToolCard";
 import Breadcrumbs from "../components/Breadcrumbs";
+import SubjectSwitcher from "../components/SubjectSwitcher";
 import { tools } from "../data/tools";
 
 const categories = [...new Set(tools.map((t) => t.category))];
@@ -7,7 +8,8 @@ const categories = [...new Set(tools.map((t) => t.category))];
 export default function Tools() {
   return (
     <div className="space-y-8">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "DS", to: "/ds" }, { label: "Tools" }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS", to: "/ds" }, { label: "Tools" }]} />
+      <SubjectSwitcher active="ds" />
       <h1 className="text-3xl font-bold">Data Science Tools</h1>
       {categories.map((cat) => (
         <section key={cat}>

@@ -1,10 +1,12 @@
 import Breadcrumbs from "../components/Breadcrumbs";
+import SubjectSwitcher from "../components/SubjectSwitcher";
 import { ccCourse, ccTotalPeriods } from "../data/cc";
 
 export default function CloudComputing() {
   return (
     <div className="space-y-8">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "CC" }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "CC" }]} />
+      <SubjectSwitcher active="cc" />
 
       <header>
         <p className="text-xs tracking-widest text-blue-400">SUBJECT · CC</p>

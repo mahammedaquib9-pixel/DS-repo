@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import Breadcrumbs from "../components/Breadcrumbs";
+import SubjectSwitcher from "../components/SubjectSwitcher";
 import CodeBlock from "../components/CodeBlock";
 import { tools } from "../data/tools";
 import { getExperiments } from "../utils/experimentStore";
@@ -12,7 +13,8 @@ export default function ToolDetails() {
 
   return (
     <div className="space-y-8">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "DS", to: "/ds" }, { label: "Tools", to: "/tools" }, { label: t.name }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS", to: "/ds" }, { label: "Tools", to: "/tools" }, { label: t.name }]} />
+      <SubjectSwitcher active="ds" />
       <div>
         <span className="text-4xl">{t.icon}</span>
         <h1 className="text-3xl font-bold mt-2">{t.name}</h1>

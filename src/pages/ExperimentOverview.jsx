@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import Breadcrumbs from "../components/Breadcrumbs";
+import SubjectSwitcher from "../components/SubjectSwitcher";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import { getExperiment } from "../utils/experimentStore";
 
@@ -10,7 +11,8 @@ export default function ExperimentOverview() {
 
   return (
     <div className="space-y-10">
-      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects" }, { label: "DS", to: "/ds" }, { label: "Experiments", to: "/experiments" }, { label: `Experiment ${e.number}` }]} />
+      <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Subjects", to: "/subjects" }, { label: "DS", to: "/ds" }, { label: "Experiments", to: "/experiments" }, { label: `Experiment ${e.number}` }]} />
+      <SubjectSwitcher active="ds" />
       <div>
         <p className="text-xs tracking-widest text-blue-400">EXPERIMENT {e.number}</p>
         <h1 className="text-3xl font-bold mt-1">{e.title}</h1>

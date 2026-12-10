@@ -13,7 +13,7 @@ const links = [
   { to: "/career", label: "CAREER" },
 ];
 
-const DS_PREFIXES = ["/ds", "/modules", "/experiments", "/tools", "/materials"];
+const DS_PREFIXES = ["/subjects", "/ds", "/modules", "/experiments", "/tools", "/materials"];
 
 const linkClass = ({ isActive }) =>
   `text-[11px] tracking-widest transition ${isActive ? "text-blue-400" : "text-slate-400 hover:text-white"}`;
@@ -115,6 +115,11 @@ export default function Header() {
                     </Link>
                   ))}
                 </div>
+                <div className="mt-1 border-t border-white/10 pt-1">
+                  <Link to="/subjects" onClick={() => setSubjectsOpen(false)} className="block rounded-md px-3 py-2 text-[10px] tracking-widest text-slate-400 hover:text-white hover:bg-white/10 transition">
+                    ALL SUBJECTS →
+                  </Link>
+                </div>
               </div>
             )}
           </div>
@@ -146,6 +151,7 @@ export default function Header() {
             <div>
               <p className="text-[10px] tracking-widest text-slate-500">SUBJECTS</p>
               <div className="mt-2 border-l border-white/10 pl-3 space-y-2">
+                <Link to="/subjects" onClick={() => setOpen(false)} className="block hover:text-white">All subjects</Link>
                 <Link to="/cc" onClick={() => setOpen(false)} className="block hover:text-white">CC — Cloud Computing</Link>
                 <Link to="/ds" onClick={() => setOpen(false)} className="block hover:text-white">DS — Overview</Link>
                 <Link to="/experiments" onClick={() => setOpen(false)} className="block text-[13px] normal-case tracking-normal text-slate-400 hover:text-white">DS — Experiments</Link>

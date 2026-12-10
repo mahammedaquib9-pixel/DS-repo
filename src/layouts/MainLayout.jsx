@@ -14,6 +14,7 @@ const dsPages = [
 ];
 
 const plainPages = [
+  ["/subjects", "Subjects"],
   ["/cc", "CC"],
   ["/hackathon", "Hackathon"],
   ["/projects", "Projects"],

@@ -6,6 +6,7 @@ const DS_PREFIXES = ["/ds", "/modules", "/experiments", "/tools", "/materials"];
 
 const pageLinks = [
   ["Home", "/"],
+  ["Subjects", "/subjects"],
   ["CC", "/cc"],
   ["DS — Overview", "/ds"],
   ["DS — Experiments", "/experiments"],
